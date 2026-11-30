@@ -11,7 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker**: Linear for work, GitHub for delivery
 - **Triage labels**: the strings used for the five canonical state roles, the two category roles and the wayfinder labels
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, the consumer rules for reading them, and the document directories the `harness` CLI reads
-- **Agent skills block**: the marked block in `AGENTS.md` or `CLAUDE.md` that points agents at the `guide` skill
+- **Agent skills block**: the marked block in `AGENTS.md` or `CLAUDE.md` that says what Harness does in this repository
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write. Setup writes no permission sentence and no workflow configuration; the `harness` CLI resolves the team, project and labels by name.
 
@@ -69,7 +69,7 @@ Show the user a draft of:
 
 **v1.1 leftovers.** An `## Agent skills` section without the markers: show how it differs from the managed block and replace it only after the user confirms; otherwise leave it. Offer to delete the old Harness policy JSON in `docs/agents/`, again only after confirmation.
 
-**Competing routing.** List instructions that may take routing from the `guide` skill: another plugin's guide-like skill, and rules in `AGENTS.md` or `CLAUDE.md` that conflict with Harness. Report them; change none.
+**Competing routing.** List instructions that may compete with the `guide` skill once the person invokes it: another plugin's router skill, and rules in `AGENTS.md` or `CLAUDE.md` that conflict with Harness. Report them; change none.
 
 Let the user edit before writing.
 
@@ -88,8 +88,11 @@ Write this block verbatim, appended when absent; when present, replace only what
 ```markdown
 <!-- BEGIN harness: managed by /setup; edits inside are replaced on refresh -->
 ## Agent skills
-This repo uses Harness. Start from the `guide` skill to pick a route.
-Run `harness claim <issue>` to start or continue tracked work.
+This repo uses Harness. Run `harness claim <issue>` to start or continue tracked work.
+Invoke the `guide` skill yourself (`/harness:guide` in Claude Code) to run a task through a playbook to its exit. Without it, a session is ordinary and no playbook rigor is promised.
+In Claude Code, Guide reads its playbooks from the plugin folder: allow that folder when asked.
+Resuming after a pause needs a Linear work: its handoff holds the resume note.
+Some review seats run on another vendor's CLI when one is installed, and send the code they read to that vendor.
 <!-- END harness -->
 ```
 

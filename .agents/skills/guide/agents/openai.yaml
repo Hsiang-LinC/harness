@@ -1,3 +1,2 @@
-interface:
-  display_name: "Guide"
-  short_description: "Choose the playbook or method that fits the work"
+policy:
+  allow_implicit_invocation: false

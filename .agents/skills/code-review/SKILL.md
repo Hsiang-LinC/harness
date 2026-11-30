@@ -26,7 +26,7 @@ Before going further, confirm the fixed point resolves (`git rev-parse <fixed-po
 
 ### 2. Identify the spec source
 
-For a tracked work, the spec is its Acceptance section and the files its `Basis:` names (`harness read`); nothing else is the spec. The Spec axis also checks the correctness and security of the paths the diff changes, and that the tests sit at seams the Spec names or at public boundaries that fit the acceptance. For new or changed behaviour, a test that would also pass at the fixed point is a finding; a behaviour-preserving change needs no failing test. The verdict is `fail` while a hard Standards violation or a missing, partial or wrong requirement remains; judgement-call smells do not fail it.
+For a tracked work, the spec is its Acceptance section and the files its `Basis:` names (`harness read`); nothing else is the spec. The Spec axis also checks correctness and security of the changed paths, and that the tests sit at seams the Spec names or at public boundaries that fit the acceptance. For new or changed behaviour, a test that would also pass at the fixed point is a finding; a behaviour-preserving change needs no failing test. The verdict is `fail` while a hard Standards violation or a missing, partial or wrong requirement remains; judgement-call smells do not fail it.
 
 For anything else, look for the originating spec, in this order:
 
@@ -82,9 +82,11 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
-For a tracked PR, the agent that arranged the review saves each axis as its own report with `harness review save --target pr:<n> --file <report>`: `kind: code`, `axis` (`standards` or `spec`), `reviewed.head` (the head reviewed), `verdict` (`pass`, `fail`, or `incomplete` when a tool or source failed), `reviewer`, and `findings`, each with `id`, `severity`, its text in `issue` (the CLI refuses a finding without it) and the `source` that makes it blocking (the standard or spec line). A finding with no source is not blocking.
+For a tracked PR, the agent that arranged the review saves each axis as its own report with `harness review save --target pr:<n> --file <report>`: `kind: code`, `axis` (`standards` or `spec`), `reviewed.head`, `verdict` (`pass`, `fail`, or `incomplete` when a tool or source failed), `reviewer`, and `findings`, each with `id`, `severity`, `issue` and the `source` (standard or spec line) that makes it blocking. Without a source it is not blocking.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+
+**Rounds.** At most three. A round is both axes run to a verdict; a new head does not reset the count. After a third failure, the person decides.
 
 ## Why two axes
 

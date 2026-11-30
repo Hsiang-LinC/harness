@@ -1,13 +1,16 @@
----
-id: shaping
-mode: Settle a goal or decision and deliver it as a document
----
+### Shaping
 
-1. **Clarify.** Entry: a goal or open question. Skills: grilling, wayfinder. Output: decisions kept; a decision saved with `leave --output decision=...`.
-2. **Explore.** Entry: a question needs facts. Skills: research, prototype. Output: findings saved with `leave --output research=...`.
-3. **Synthesize.** Entry: the decisions are enough. Skills: to-spec, domain-modeling, or `update` to state the work definition. Output: the document.
-4. **Open the document PR.** Entry: the document exists. Open it (draft allowed) with `Closes <issue>` in the body, before the review. One work has one open PR at a time. Output: the PR; the review report is saved on it.
-5. **Evaluate.** Entry: the PR is open. An independent document review of the PR. Output: a saved `review save` report. Then return to the calling playbook's Exit.
-6. **Deliver.** Entry: the review passed. With the person's authorization, `complete --merge`. Without it, `leave` and wait. Output: the merged document and a completion record.
+**The person leads. You own a recorded exit.** Use this when the goal, decision or scope is not settled yet. These skills keep their own pacing; this route is not a script.
 
-**Exit:** the agreed Deliverable is delivered, or the decision not to continue is saved.
+Pick the next skill by what is missing:
+
+- An unclear goal or open question → **grilling**, or **grill-with-docs** when the repository's documents hold the context.
+- A goal too large to grill in one sitting → **wayfinder**.
+- Terms the work depends on → **domain-modeling**.
+- A question that facts outside the repository settle → **research**. A fork that running something settles → the **Prototype** playbook.
+- Decisions enough to build from → **to-spec**. Before writing the Spec, list the decisions and stop for the person to confirm them. This is the one required stop.
+- More than one landable unit → **to-tickets**, which proposes the breakdown, writes it to Linear and runs its breakdown review.
+
+**Exit:** a decision, a Spec or a breakdown, recorded as a fact: the decision in the work's handoff (`harness leave <issue> --handoff <file>`, the decision in its `text`), the Spec in a PR, or the children in Linear. A work no PR delivers closes with `harness complete <issue>` without `--merge`. Then hand to **Prototype** or **Feature**.
+
+**Reply:** what was decided, where it is recorded, what is still open, and the next route.

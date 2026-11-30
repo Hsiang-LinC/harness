@@ -4,12 +4,12 @@
     "name": "Danny"
   },
   "metadata": {
-    "description": "Matt Pocock's engineering methods with code-enforced seams: grill, Spec, tickets, TDD and independent review, with progress in Linear and GitHub."
+    "description": "An engineering router that runs a task through a playbook to its exit: human-led shaping, delegated code, verified behavior and independent review, with progress in Linear and GitHub."
   },
   "plugins": [
     {
       "name": "harness",
-      "description": "Matt Pocock's engineering methods with code-enforced seams: grill, Spec, tickets, TDD and independent review, with progress in Linear and GitHub.",
+      "description": "An engineering router that runs a task through a playbook to its exit: human-led shaping, delegated code, verified behavior and independent review, with progress in Linear and GitHub.",
       "source": "./",
       "category": "developer-tools"
     }

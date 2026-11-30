@@ -1,6 +1,8 @@
 # Harness
 
-Harness helps you take an idea or a Linear issue to a reviewed GitHub pull request with Claude Code or Codex. Describe the outcome to Guide. It picks a workflow, asks you about unresolved product decisions, and uses the bundled CLI to track work across sessions. You authorize the merge.
+Harness helps you take an idea or a Linear issue to a reviewed GitHub pull request with Claude Code or Codex. Invoke Guide with your request. It routes the request to a playbook and runs it to its exit: it delegates code to subagents, verifies the change on the surface a user touches, and uses the bundled CLI to track work in Linear and GitHub. You make the product decisions and authorize the merge.
+
+This release is a beta of Harness 3. It ships the first six playbooks; the rest follow in later betas. New installs get the beta. To stay on the stable release, do not update: Claude Code keeps a third-party marketplace on the version you installed unless you turn on auto-update.
 
 ## Install and set up
 
@@ -24,17 +26,19 @@ Open your repository and run **`$setup`** in Codex or **`/harness:setup`** in Cl
 
 ## Everyday workflows
 
-Start a message with **`$guide`** in Codex or **`/harness:guide`** in Claude Code, followed by a request like one of these. Substitute your own issue ID for `APP-42`.
+Start a message with **`$guide`** in Codex or **`/harness:guide`** in Claude Code, followed by a request like one of these. Substitute your own issue ID for `APP-42`. Without Guide, a session is ordinary: the CLI still records tracked work, but no playbook rigor is promised.
+
+In Claude Code, Guide reads its playbooks and skills from the plugin folder, so the first run asks to read that folder. Allow it, for the session or always. If you decline, Guide works without its playbooks.
 
 | Goal | What to say to Guide | What to expect |
 | --- | --- | --- |
-| Shape an idea | “I want a stock watchlist. Help me decide what I should see when I reopen it tomorrow.” | Discuss a concrete use case, try a prototype if useful, and capture the agreed behavior in a spec. |
-| Build a feature | “Build APP-42. Show the source and publication time for each update.” | Claim the issue, implement against its acceptance criteria, and open a PR. Independent review and verification of the changed user path can proceed in parallel. |
-| Fix a bug | “Refresh fails, but yesterday’s report gets marked as updated today.” | Reproduce the failure, find the cause, and repeat the same action after the fix. The PR records what changed. |
-| Refactor | “Move report formatting out of the API handler. Keep the response fields and values unchanged.” | Establish the observable contract, make the change, and compare behavior before and after. |
-| Resume work | “Continue APP-42. What passed review, and what is still blocking delivery?” | Recover the issue, linked PR, reviews and latest handoff from Linear and GitHub. |
+| Shape an idea | “I want a stock watchlist. Help me decide what I should see when I reopen it tomorrow.” | You lead a discussion of a concrete use case. Guide lists the decisions for you to confirm, then captures them in a spec or a breakdown. |
+| Try a design | “Show me two layouts for the watchlist before we build one.” | A throwaway prototype with each variant, the evidence, and a recommendation for you to decide. |
+| Build a feature | “Build APP-42. Show the source and publication time for each update.” | Guide claims the issue, delegates the code, verifies the behavior the acceptance criteria name, and opens a PR that closes the issue. Two independent reviewers check it. |
+| Pause | “Pause here.” | A clean stop with a resume note in the issue's handoff. Resuming after a pause needs a Linear issue; for untracked work Guide offers to create one. |
+| Resume work | “Continue APP-42.” | Guide recovers the issue, linked PR, reviews and latest handoff, and continues from the first step whose output is missing. |
 
-For a parent issue with approved child issues, ask Guide to work through its ready children. It can move to another child when one needs your decision and reports what still needs attention.
+Bug fixes, refactoring, investigation, babysitting a PR to merge, and working through a parent's children arrive as their own playbooks in later releases.
 
 ## Verify a change
 
@@ -45,11 +49,11 @@ Guide uses the project’s verifier or an existing command to exercise the relev
 | Create a reusable verifier and feature map | `$create-verification-skill` | `/harness:create-verification-skill` |
 | Audit an existing map against the running app | `$maintain-verification-skill` | `/harness:maintain-verification-skill` |
 
-Invoke those two commands explicitly. Once a project verifier exists, Guide can use it during ordinary development. The separate `acceptance` skill checks an installed release candidate against journeys you specify.
+Invoke those two commands explicitly. Once a project verifier exists, Guide uses it to verify changes. The separate `acceptance` skill checks an installed release candidate against journeys you specify.
 
 ## Reference
 
-The CLI ships with the plugin. Session hooks help the agent locate it; its fallback is `node lib/harness.mjs` in the installed plugin. The plugin ships no `bin/`, so `harness` is on PATH only after an npm install; otherwise run each `harness <command>` as `node '<plugin root>/lib/harness.mjs' <command>`. Run `harness --help` to list commands or `harness complete --help` for delivery options. Optional cross-vendor review with `interrogate` requires the other vendor’s CLI installed and signed in.
+The CLI ships with the plugin. Session hooks help the agent locate it; its fallback is `node lib/harness.mjs` in the installed plugin. The plugin ships no `bin/`, so `harness` is on PATH only after an npm install; otherwise run each `harness <command>` as `node '<plugin root>/lib/harness.mjs' <command>`. Run `harness --help` to list commands or `harness complete --help` for delivery options. Some steps seat a reviewer on another vendor's model when that vendor's CLI (`codex`, `claude` or `gemini`) is installed and signed in; such a seat sends the code it reads to that vendor. `interrogate` requires one.
 
 <details>
 <summary>Upgrading from v1.1</summary>
