@@ -2,7 +2,7 @@
 
 Harness helps you take an idea or a Linear issue to a reviewed GitHub pull request with Claude Code or Codex. Invoke Guide with your request. It routes the request to a playbook and runs it to its exit: it delegates code to subagents, verifies the change on the surface a user touches, and uses the bundled CLI to track work in Linear and GitHub. You make the product decisions and authorize the merge.
 
-This release is a beta of Harness 3. It ships the first six playbooks; the rest follow in later betas. New installs get the beta. To stay on the stable release, do not update: Claude Code keeps a third-party marketplace on the version you installed unless you turn on auto-update.
+This release is a beta of Harness 3. It ships the first six playbooks; the rest follow in later betas.
 
 ## Install and set up
 
@@ -54,25 +54,5 @@ Invoke those two commands explicitly. Once a project verifier exists, Guide uses
 ## Reference
 
 The CLI ships with the plugin. Session hooks help the agent locate it; its fallback is `node lib/harness.mjs` in the installed plugin. The plugin ships no `bin/`, so `harness` is on PATH only after an npm install; otherwise run each `harness <command>` as `node '<plugin root>/lib/harness.mjs' <command>`. Run `harness --help` to list commands or `harness complete --help` for delivery options. Some steps seat a reviewer on another vendor's model when that vendor's CLI (`codex`, `claude` or `gemini`) is installed and signed in; such a seat sends the code it reads to that vendor. `interrogate` requires one.
-
-<details>
-<summary>Upgrading from v1.1</summary>
-
-v2 changes the commands, the credentials and the setup files.
-
-1. Set `LINEAR_API_KEY` in your environment. Saved credentials in the OS
-   credential store are no longer used; delete them with your operating
-   system's tool.
-2. Rerun setup in each repository. It offers to replace the unmarked
-   `## Agent skills` block with the marked one, showing the difference first,
-   and to delete the old Harness policy JSON file in `docs/agents/`.
-3. v1.1 records on Linear (bound records, claims, reviews) are not read or
-   converted. They stay where they are. Move a work that is still in use by
-   writing its `Deliverable:`, `## Goal` and `## Acceptance` into the issue
-   body with `harness update`. A Spec on a feature branch needs a document PR
-   and review before work relies on it, and reviews are saved again in the v2
-   format.
-
-</details>
 
 See [release notes](https://github.com/Hsiang-LinC/harness/releases) or [report an issue](https://github.com/Hsiang-LinC/harness/issues). Harness and its bundled methods carry [Harness](LICENSE), [Matt Pocock](.agents/skills/LICENSE-matt-pocock) and [pstack](.agents/skills/LICENSE-pstack) MIT notices.
