@@ -24,7 +24,7 @@ The remaining triggers live only here:
 - Before review → **no-comments**.
 - Shipping UI / IDE / CLI → the project's verifier, built with **create-verification-skill** and kept with **maintain-verification-skill**. Without one, verification on that surface is `incomplete`, not a pass.
 - A number you measured → **benchmark-checklist**.
-- PR status → `harness read pr:<n>`. Merging → only under Autonomy's authorization rule, with `harness complete <issue> --merge --authorized-by "<the person's words>"`. When the person merges on GitHub, run `harness complete <issue>` at your next contact.
+- PR status → `harness read pr:<n>`. Merging → only under Autonomy's authorization rule, with `harness complete <issue> --merge --authorized-by "<the person's words>"`. If it refuses because GitHub denied the review thread read, run the check in `references/unreadable-review-threads.md`. When the person merges on GitHub, run `harness complete <issue>` at your next contact.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
