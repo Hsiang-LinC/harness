@@ -78,6 +78,8 @@ Run `harness create --input <file>`. After an interruption, rerun it with the sa
 
 Do NOT close or modify any parent issue, except its `Deliverable:` line, which becomes `breakdown`.
 
+`Parent:` sets the parent only when `harness create` creates the work. To move an existing work under another parent, use your own tracker tool; `harness` has no command for it.
+
 ### 6. Review the breakdown
 
 Give a fresh subagent the [breakdown review prompt](breakdown-review.md) and the parent; never review your own breakdown. Save its report with `harness review save --target <parent> --file <report>`. On `fail`, fix with `harness update` or `harness create`, then review again with a new subagent. At most three rounds; when the third does not pass, stop and ask the person. If a child is later canceled or the plan changes, judge whether the breakdown needs review again; when every child is complete, judge whether the parent's goal is met.

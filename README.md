@@ -6,7 +6,7 @@ This release is a beta of Harness 3. It ships the first six playbooks; the rest 
 
 ## Install and set up
 
-Use Node.js 22.12+ on Linux or macOS, Git, and the GitHub CLI. Set `LINEAR_API_KEY` for your Linear workspace and authenticate GitHub with `gh auth login` or `GITHUB_TOKEN`. Keep credentials out of chat and repository files.
+Use Node.js 22.12+ on Linux or macOS, Git, and the GitHub CLI. Set `LINEAR_API_KEY` for your Linear workspace and authenticate GitHub with `gh auth login` or `GITHUB_TOKEN` (a Claude cloud session connected to GitHub needs neither: its proxy applies the session's GitHub identity). On macOS, store the Linear key once per machine in the Keychain (`security add-generic-password -a "$USER" -s harness-linear -U -w`) and export it from your shell profile with `export LINEAR_API_KEY="$(security find-generic-password -a "$USER" -s harness-linear -w)"`; the `setup` skill walks you through it. Keep credentials out of chat and repository files.
 
 **Codex**
 

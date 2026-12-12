@@ -73,7 +73,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions on the run's own works and PRs (updates that touch neither Deliverable nor Acceptance, PR comments and verdicts, replies to review threads, kicking off evals) proceed without asking.
+**Just do it.** Use any MCP tool for one-off look-ups and everything else, but go through `harness` for the work loop's seams (creating a work; changing its mechanical blocks (`Deliverable:`, `Basis:`, `## Goal`, `## Acceptance`), triage role, `blocks` relations or state; writing a Harness record; merging) and for reading a work to start, continue or take it over. Reversible work and external actions on the run's own works and PRs (updates that touch neither Deliverable nor Acceptance, PR comments and verdicts, replies to review threads, kicking off evals) proceed without asking.
 
 | Tier | Writes |
 | - | - |

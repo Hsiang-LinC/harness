@@ -108,11 +108,20 @@ Create each configured label the Linear team lacks, only after the user confirme
 
 ### 5. Credentials
 
-Tell the user how to provide them; never ask for a secret in chat, store one, or search files for one:
+The CLI reads credentials only from the environment. Tell the user how to provide them. Never ask for, echo, write or type a key: not in chat, a file, a command you run, or any tool input. Never search files for one. The user runs every command below in their own terminal.
 
-- `LINEAR_API_KEY` in the environment, for the CLI's Linear writes; a key limited to the team is better than a full personal key.
-- `GITHUB_TOKEN`, or `gh auth token` when it is unset.
-- Codex passes these variables into its sandbox, but its workspace-write sandbox has no network: set `sandbox_workspace_write.network_access = true` in `~/.codex/config.toml`, or the CLI cannot reach Linear or GitHub.
+When `harness read setup` reports the Linear credentials missing or rejected (HTTP 401), give these steps in order:
+
+1. Create a personal API key in Linear under Settings > Account > Security & Access; a key limited to the team is better than a full-access one. It is set once per machine, for every repository and plugin version.
+2. Store it and export it as `LINEAR_API_KEY`:
+   - macOS: store it in the Keychain with `security add-generic-password -a "$USER" -s harness-linear -U -w`, which prompts for the key (`-U` replaces a rejected one). Then add `export LINEAR_API_KEY="$(security find-generic-password -a "$USER" -s harness-linear -w)"` to the shell profile (`~/.zshrc` for zsh).
+   - Linux (untested): `secret-tool store --label="Harness Linear" service harness-linear account "$USER"` prompts for the key; then add `export LINEAR_API_KEY="$(secret-tool lookup service harness-linear account "$USER")"` to the profile. Without a secret service, keep the export in a file only the user can read (`chmod 600`) and source it from the profile.
+   - A cloud environment: set `LINEAR_API_KEY` as that environment's secret.
+3. Start a new session (or reload the shell) and rerun `harness read setup`.
+
+A Claude cloud session connected to GitHub needs no GitHub token: with none, the CLI sends GitHub requests without one and the proxy applies the session's GitHub identity. Elsewhere, when `harness read setup` reports the GitHub credentials missing or rejected, point the user to `gh auth login` (or `GITHUB_TOKEN`).
+
+Codex passes these variables into its sandbox, but its workspace-write sandbox has no network: set `sandbox_workspace_write.network_access = true` in `~/.codex/config.toml`, or the CLI cannot reach Linear or GitHub.
 
 ### 6. Recommend
 
