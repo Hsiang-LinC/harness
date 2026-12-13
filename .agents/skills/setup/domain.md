@@ -45,6 +45,12 @@ The `harness` CLI reads this list from the default branch to tell documents from
 - `docs/adr`
 - `docs/specs`
 
+## Record directories
+
+The `harness` CLI reads this list from the default branch. A changed file in a record directory needs no review; a merge still needs its authorization, checks and resolved threads. List each directory of records, such as dated evidence notes, or leave the list empty:
+
+None.
+
 ## Use the glossary's vocabulary
 
 When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `GLOSSARY.md`. Don't drift to synonyms the glossary explicitly avoids.
