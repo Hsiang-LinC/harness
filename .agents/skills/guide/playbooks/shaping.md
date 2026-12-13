@@ -11,6 +11,6 @@ Pick the next skill by what is missing:
 - Decisions enough to build from → **to-spec**. Before writing the Spec, list the decisions and stop for the person to confirm them. This is the one required stop.
 - More than one landable unit → **to-tickets**, which proposes the breakdown, writes it to Linear and runs its breakdown review.
 
-**Exit:** a decision, a Spec or a breakdown, recorded as a fact: the decision in the work's handoff (`harness leave <issue> --handoff <file>`, the decision in its `text`), the Spec in a PR, or the children in Linear. A work no PR delivers closes with `harness complete <issue>` without `--merge`. Then hand to **Prototype** or **Feature**.
+**Exit:** a decision, a Spec or a breakdown, recorded as a fact: the decision in the work's handoff (`harness leave <issue> --handoff <file>`, the decision in its `text`), the Spec in a PR, or the children in Linear. A work no PR delivers closes with `harness complete <issue>` without `--merge`. Then hand to **Prototype**, **Investigation**, **Feature** or **Multi-phase plan**.
 
 **Reply:** what was decided, where it is recorded, what is still open, and the next route.

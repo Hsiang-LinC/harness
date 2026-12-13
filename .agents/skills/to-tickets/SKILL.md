@@ -46,6 +46,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Pass predicate**: the behaviour that must hold
 
 Ask the user:
 
@@ -70,9 +71,14 @@ Deliverable: pr
 The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
 
 ## Acceptance
-- Criterion 1
-- Criterion 2
+- Pass predicate 1
+- Pass predicate 2
+
+## Verification plan
+Live scenario, perf probe, files it may touch.
 ```
+
+`## Verification plan` is outside the work's version: adjust it freely.
 
 Run `harness create --input <file>`. After an interruption, rerun it with the same file. Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 

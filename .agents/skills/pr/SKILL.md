@@ -9,36 +9,44 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body. Code and document PRs alike start with `Closes <issue>` for each work they deliver (Linear links the PR to the issue from it; `Part of <issue>` for a PR that only contributes), and a bug fix adds a `## Bug reproduction` section:
+Use this template for writing the PR body. Code and document PRs alike start with `Closes <issue>` for each work they deliver (Linear links the PR to the issue from it; `Part of <issue>` for a PR that only contributes), and a bug fix adds a `## Bug reproduction` section before `## Verification`. Keep the `##` headings in this order, drop empty ones, and stay under 40 lines:
 
 ```markdown
 Closes <issue>
 
-## Summary
+## Why
+
+<the goal, in one or two sentences>
+
+## What changed
 
 <diagram, diff-sketch, or tree>
 
-## Evidence
+## Scope
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+<what this PR covers and what it leaves out>
 
-## Merge Danger
+## Tradeoffs
+
+<only rejected alternatives a reviewer would otherwise ask about>
+
+## Blast Radius
 
 **Door:** <one-way or two-way>
 
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
 <optional: potential ramifications of merge>
+
+## Verification
+
+- **Before:** <screenshot/output/failing test run>
+  **After:** <screenshot/output/passing test run>
 ```
 
 ## Sections
 
 Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
 
-### Summary
+### What changed
 
 Pick the smallest view that makes the key point clear.
 
@@ -157,7 +165,7 @@ Place each visual next to the short text it supports. Keep only the calls, files
 
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
-### Evidence
+### Verification
 
 Concrete evidence that the change works. Show a before and after.
 
@@ -165,7 +173,7 @@ Screenshots are S-tier - when the environment is set up for it and the change is
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
-### Merge Danger
+### Blast Radius
 
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 

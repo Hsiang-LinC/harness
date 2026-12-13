@@ -13,6 +13,7 @@ The guide's skills use Cursor names. On Claude Code or Codex, read this file onc
 | Open a todolist, or copy steps into the todolist tool | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
 | Run another skill (`/name` or "the **name** skill") | `Read` `<skills>/<name>/SKILL.md` and follow it. The `Skill` tool refuses the skills that only the user invokes. When you tell the user to type it, write `/harness:<name>`. |
 | `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
+| Cursor's `/loop` command | `/loop`, or a scheduled wake-up, while the session is live. Neither runs after the session ends. |
 
 ### Subagent fields
 
@@ -20,6 +21,7 @@ The guide's skills use Cursor names. On Claude Code or Codex, read this file onc
 | --- | --- |
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
 | A Project worker | A subagent with `isolation: "worktree"`, or a separate `claude -p` session in its own checkout when the person granted it. |
+| An Autopilot owner | A separate `claude -p` session in its own worktree, because a subagent cannot spawn its own. Before the run the person grants `--permission-mode acceptEdits` and `--allowedTools` covering `git`, `gh`, `harness` and the project's test commands. Resume it with `claude -p --resume <id>`. Without the grant, run the children one at a time in the root session. |
 | `delegate` | `harness:delegate`. Pass `model` and `effort` on every `Agent` call that spawns it, mapped with the Models table. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
@@ -67,9 +69,11 @@ Codex's mechanisms are not yet measured against the guide's steps. Until a measu
 | `Task`, `delegate`, a Project worker | A subagent when the session offers one, as the general agent with the delegate's kickoff. Otherwise skip with the line: `Skipped in Codex: <step>. No subagent.` Without subagents, review separation is lost; `code-review` then reports the review as not independent. |
 | Open a todolist | The plan tool when the session offers one. Otherwise keep the list in your reply. |
 | `AskQuestion` | Ask in plain text. |
+| Cursor's `/loop` command | Not measured. Without a wake mechanism, run the loop in the turn and say so: `Skipped in Codex: <step>. No wake mechanism.` |
 | A model slug | Omit `model` and say that the role runs on the session model. |
 | `run_in_background: true` | Omit. If subagents cannot run in the background, run them one at a time and say so. |
 | `environment: "cloud"` | A separate `codex exec` session in its own checkout, when the person granted it. |
+| An Autopilot owner | Not measured: a `codex exec` session with `--sandbox workspace-write` and network access, resumed with `codex exec resume <id>`. Without it, run the children one at a time in the root session. |
 | Paths, transcripts | `.agents/skills/` for project skills. Harness reads no transcript as state. |
 
 ## Another vendor

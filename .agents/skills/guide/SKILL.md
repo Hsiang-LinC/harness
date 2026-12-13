@@ -1,6 +1,6 @@
 ---
 name: guide
-description: Harness's engineering router. Routes a task to a playbook (Shaping, Prototype, Feature, Opening a PR, Pause safely, Session pickup) and runs it to its exit with deliberate subagents, unslopped prose, simple code, and verified work. Use for /guide.
+description: Harness's engineering router. Routes a task to a playbook (Shaping, Investigation, Bug fix, Feature, Refactoring, Prototype, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Opening a PR) and runs it to its exit with deliberate subagents, unslopped prose, simple code, and verified work. Use for /guide.
 disable-model-invocation: true
 icon: crown
 color: yellow
@@ -24,7 +24,7 @@ The remaining triggers live only here:
 - Before review → **no-comments**.
 - Shipping UI / IDE / CLI → the project's verifier, built with **create-verification-skill** and kept with **maintain-verification-skill**. Without one, verification on that surface is `incomplete`, not a pass.
 - A number you measured → **benchmark-checklist**.
-- PR status → `harness read pr:<n>`. Merging → only under Autonomy's authorization rule, with `harness complete <issue> --merge --authorized-by "<the person's words>"`. If it refuses because GitHub denied the review thread read, run the check in `references/unreadable-review-threads.md`. When the person merges on GitHub, run `harness complete <issue>` at your next contact.
+- PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a verified PR → the **Shipping** playbook, only under Autonomy's authorization rule. When the person merges on GitHub, run `harness complete <issue>` at your next contact.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
@@ -125,4 +125,4 @@ Match the task to a playbook and open its steps at `playbooks/<title>.md`, with 
 
 Work that spans more than one landable unit or more than one subsystem, unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
-Shaping, Prototype, Feature, Opening a PR, Session pickup, Pause safely.
+Shaping, Investigation, Bug fix, Feature, Refactoring, Prototype, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Opening a PR.
