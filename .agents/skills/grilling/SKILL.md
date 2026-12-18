@@ -1,32 +1,31 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: Stress-test a plan, decision or idea through rounds of questions. Use for grill requests and unresolved product choices.
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Map the agreed scope as a **design tree**. Each decision branches into the decisions that depend on it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+## Facts and decisions
 
-Format a round like so:
+- Look up facts the person should not have to supply. Check simple facts directly. For substantial exploration, context-heavy research or independent fact checks, dispatch a read-only subagent with a fresh context window. Give it the question and relevant sources. Require evidence and gaps. If unavailable, investigate directly and disclose any missing independence.
+- Resolve delegated engineering choices. Bring product choices, material trade-offs and decisions outside the mandate to the person. Findings inform a recommendation. Only the person can confirm their preferences.
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+## Rounds
 
-➡️ <your recommended answer>
+The **frontier** contains decisions whose prerequisites are settled. Ask all ready human questions together. Wait for evidence that could change a question or recommendation. Keep the published round stable while the person answers.
 
----
+Number the questions and recommend an answer with its trade-off. Phrase yes/no questions so “yes” accepts the recommendation.
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+> **Q1. Should saved articles open offline?**
+> I recommend yes for reading on trains. Downloads use device storage.
+>
+> **Q2. Should the library show newest saves first?**
+> I recommend yes for quick access to recent saves. Older items will move down.
 
-➡️ <your recommended answer>
-```
+Wait for the person's answers. Recompute the frontier after each round. Dependent questions belong to a later round.
 
-Word each question so "yes" accepts your recommended answer.
+## Exit
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+Visit every in-scope branch and check every accessible decision-relevant fact. Keep blocked checks and dependent choices open. Summarize decisions and confirm shared understanding with the person before acting on the plan. Respect discussion-only requests.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
-
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
-
-When a decision is settled and written down (a comment on the work, or a repository document) and there is a tracked work, link to the decision from its Harness checkpoint comment in Linear. Whether a decision needs an independent review is your judgment.
+Link recorded decisions from the tracked checkpoint in Linear. Preserve required independent artifact reviews.

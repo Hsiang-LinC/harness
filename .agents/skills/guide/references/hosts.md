@@ -24,7 +24,7 @@ Use the session’s Linear and GitHub connectors first. Use an authorized native
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
 | A Project worker | A subagent with `isolation: "worktree"`, or a separate `claude -p` session in its own checkout when the person granted it. |
 | An Autopilot owner | A separate `claude -p` session in its own worktree, because a subagent cannot spawn its own. Before the run the person grants `--permission-mode acceptEdits` and `--allowedTools` covering the native tools it needs and the project's test commands. Resume it with `claude -p --resume <id>`. Without the grant, run the children one at a time in the root session. |
-| `delegate` | `harness:delegate`. Pass `model` and `effort` on every `Agent` call that spawns it, mapped with the Models table. |
+| `delegate` | `harness:delegate`. Use host defaults unless the assignment calls for a supported model or effort. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
 | `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |

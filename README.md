@@ -1,6 +1,6 @@
 # Harness
 
-Harness helps you take an idea or a Linear issue to a reviewed GitHub pull request in Claude Code or Codex. Invoke Guide with your request. Guide selects a playbook, coordinates the work and verifies the result. You make the product decisions and authorize merges.
+Use Guide to take a product idea or Linear issue through verified delivery in Claude Code or Codex. You set the goal, decide product trade-offs and control acceptance, merge and release authority. Guide handles engineering decisions, implementation and independent review.
 
 ## Install and set up
 
@@ -20,7 +20,7 @@ codex plugin add harness@harness
 /plugin install harness@harness
 ```
 
-Open your repository and run **`$setup`** in Codex or **`/harness:setup`** in Claude Code to review your repository's tracker conventions and available access. Setup proposes edits to `docs/agents/` and the managed block in `AGENTS.md` or `CLAUDE.md`. It can finish local configuration when tracker access is unavailable.
+Open your repository and run **`$setup`** in Codex or **`/harness:setup`** in Claude Code to review your repository's tracker conventions and available access. Setup proposes edits to `docs/agents/` and the managed block in `AGENTS.md` or `CLAUDE.md`. Use it again to refresh project entry points and check access. An unchanged setup produces no edits. It can finish local configuration when tracker access is unavailable.
 
 ## Upgrade from 3.x
 
@@ -45,9 +45,10 @@ One lead coordinates each work and its delegates. For tracked work, the lead rec
 
 | Goal | What to say to Guide | What to expect |
 | --- | --- | --- |
+| Start a product | “Build a reader from scratch. Start with one saved article.” | Guide recommends system and project structure, then tests the assumptions with a working slice and identifies deployment needs. |
 | Shape an idea | “I want a stock watchlist. Help me decide what I should see when I reopen it tomorrow.” | You lead a discussion of a concrete use case. Guide lists the decisions for you to confirm, then captures them in a spec or a breakdown. |
 | Try a design | “Show me two layouts for the watchlist before we build one.” | A throwaway prototype with each variant, the evidence, and a recommendation for you to decide. |
-| Build a feature | “Build APP-42. Show the source and publication time for each update.” | Guide reads the issue and checks ownership, delegates the code, verifies the behavior the acceptance criteria name, and opens a PR that closes the issue. Two independent reviewers check it. |
+| Build a feature | “Build APP-42. Show the source and publication time for each update.” | Guide reads the issue and checks ownership, implements directly or delegates, verifies the behavior the acceptance criteria name, and opens a PR that closes the issue. Two independent reviewers check it. |
 | Fix a bug | “Fix APP-57. Saving a watchlist twice loses the first entry.” | Guide reads the issue and checks ownership, reproduces the bug, finds the root cause, and lands a failing test before the fix when the bug has a cheap local test. The PR shows the failing-then-passing repro. |
 | Refactor | “Refactor APP-60. Split the quote fetcher out of the watchlist view.” | Guide pins the current behavior with a test first, reshapes the code without changing it, and shows the behavior is the same. Work that spans more than one PR or subsystem gets a proposed breakdown. |
 | Investigate | “Why does the watchlist refetch every quote on reload?” | A cited answer or a recommendation, with no code change and no issue needed. A change it leads to is proposed as a new issue. |
@@ -67,7 +68,7 @@ Guide uses the project’s verifier or an existing command to exercise the relev
 | Create a reusable verifier and feature map | `$create-verification-skill` | `/harness:create-verification-skill` |
 | Audit an existing map against the running app | `$maintain-verification-skill` | `/harness:maintain-verification-skill` |
 
-Invoke those two commands explicitly. Once a project verifier exists, Guide uses it to verify changes. The separate `acceptance` skill checks an installed release candidate against journeys you specify.
+Use these commands directly or ask Guide to establish reusable coverage. Once a project verifier exists, Guide uses it to verify changes. The separate `acceptance` skill checks an installed release candidate against journeys you specify.
 
 ## Host access and merge authority
 

@@ -10,7 +10,7 @@ When the task matches no playbook, design one. The deliverable before any code i
 
 ## Start
 
-Open a todolist whose first item is to read the Principles section of the **guide** skill. Then add the phases below as todos.
+List the phases below as todos. Read the relevant principle skills before applying them.
 
 ## Phase A: Frame
 
@@ -28,7 +28,7 @@ Decompose into atomic, independently-landable units. Sequence riskiest-unknown-f
 
 - Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value vs new value".
 - For one-way-door design decisions, run the **architect** skill (it runs **arena**). Skip it for mechanical work whose shape is already concrete. A second arena over a settled design is over-engineering (the **laziness-protocol** principle skill).
-- Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **separate-before-serializing-shared-state** principle skill). Don't over-fan. Pick each subagent's reasoning level for the job, per the Subagents section of the **guide** skill.
+- Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **separate-before-serializing-shared-state** principle skill). Don't over-fan. Match worker effort to the assignment where supported.
 - Write the designed phase list down and give it to a fresh subagent for an independent review. The person may read it.
 - For multiple landable units, reuse a reviewed breakdown that still fits. Propose new or changed slices first. Once agreed, write it to Linear through the **to-tickets** skill (`../to-tickets/SKILL.md`), whose breakdown review runs, and continue from those children. A breakdown that fits one work stays inside the run.
 

@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: A relentless interview to sharpen a plan or design.
+description: Interview the person in rounds to stress-test a plan or design.
 disable-model-invocation: true
 ---
 

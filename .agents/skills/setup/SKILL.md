@@ -32,14 +32,18 @@ Guide even before Setup or without tracker access.
    configuration, leave unverified choices unresolved, and finish the
    available local setup.
 4. Use [the domain template](domain.md) with existing paths. Default to a root
-   glossary and one ADR directory. If the repository has multiple domain
-   contexts, use its existing map or propose one. List document directories
+   glossary and one ADR directory. Offer a glossary map only for distinct
+   domain contexts. Reuse an existing map. List document directories
    and any record directories the user designates. Preserve existing
-   custom guidance and paths. Flag obsolete command instructions and record
-   exemptions outside the managed block. Include their removal in the proposal
-   without altering existing grants or credentials.
-5. Show the proposed changes and apply them once the user confirms. If the
-   repository already matches, report that and write nothing.
+   custom guidance and paths.
+   Locate the project's actual run, test, verifier and release instructions.
+   Link existing sources in the managed block when useful. Keep stable project
+   facts there, never credentials, machine paths or a copy of the workflow.
+   Refresh stale links and leave unknown entry points unset.
+   Flag conflicting instructions and exemptions outside the managed block.
+   Preserve them unless the person explicitly approves an edit.
+5. Recommend a configuration for unresolved choices. Show the proposed diff
+   and apply it once confirmed. If already aligned, write nothing.
 
 ## Write and verify
 
@@ -53,15 +57,16 @@ Harness section the user agrees to replace. Preserve surrounding text.
 ```markdown
 <!-- BEGIN harness: managed by /setup; edits inside are replaced on refresh -->
 ## Agent skills
-The user invokes Guide to run a Harness playbook.
-One lead coordinates each work. For tracked work, use the session's Linear tools and record a checkpoint at meaningful milestones and before pausing or transferring.
-Use the session's GitHub tools for PRs and reviews. A merge needs separate scoped authorization.
+The person invokes Guide for Harness workflows. Load its selected playbook from the installed plugin.
+One lead owns engineering decisions and evidence. Ask about unresolved product choices and authority.
+For tracked work, use Linear for scope and handoff, GitHub for PRs and independent reviews.
+Verify behavior through the project entry points. Merge and release each require scoped authority.
 <!-- END harness -->
 ```
 
 Ask for permission to read the installed plugin folder only if the host
 blocks access to the selected playbook. Apply the confirmed tracker and
-repository changes, then read them back. Verify confirmed Linear changes
+repository changes, then read them back. Compare the result to the intended configuration. A second identical refresh must produce no diff. Verify confirmed Linear changes
 through the same tool. Recommend Linear's GitHub integration for linked PRs.
 Report the files changed, confirmed access, any unresolved setup and whether
 a standing merge policy applies.
@@ -70,10 +75,9 @@ a standing merge policy applies.
 
 Default to asking for scoped permission when a PR is ready to merge. Read
 existing policy from both root instruction files, even when only one file
-contains the managed block. A grant that names the old Harness CLI merge
-command authorizes only that command. Keep it as written and request
-PR-specific authorization for host-tool merges unless the user expressly
-adopts a replacement. Never treat a general Setup confirmation as adoption.
+contains the managed block. Match grants to the named scope and tool.
+Request separate authorization for any uncovered merge.
+Never treat a general Setup confirmation as adoption.
 
 When the person explicitly opts in, confirm the repository, exact host merge
 tool, covered work and whether at least one CI check must have passed.

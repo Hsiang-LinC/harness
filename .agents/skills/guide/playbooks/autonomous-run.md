@@ -1,15 +1,10 @@
 ### Autonomous run
 
-**You own the exit condition. Define done, then drive to it without stopping.**
+1. State the measurable exit condition and authorization limits. Explain that progress requires a live session.
+2. Choose a suitable wake mechanism or check interval.
+3. Make an evidence-backed change and verify each iteration. Keep improvements and discard only your own unsuccessful experiments.
+4. Address supporting fixes within agreed scope. Propose separate work for other discoveries. Keep the original goal intact.
+5. Record attempts, results and the next approach at milestones.
+6. Stop on success, user request or a substantiated blocker. Change approach when progress stalls. Never relax the predicate to claim success.
 
-Before you start, say that the run progresses only while this session is live. Nothing runs after it ends; a later Session pickup resumes from the checkpoints.
-
-1. State the exit condition as a checkable predicate before the first iteration (tests green, repro fixed, all N PRs merged, pixel-diff zero).
-2. Choose a host wake mechanism. Use a watcher when it can wake the run on the relevant event, with a timed fallback. Otherwise poll at an interval sized to when a result is worth rechecking. Keep the loop in the active turn when the host has no wake mechanism.
-3. Each iteration makes the smallest change the evidence justifies, verifies it against the predicate, commits if it advanced, discards changes that didn't help. Belt-and-suspenders that "might help" gets reverted, not left to ride.
-   Sequence the work via the **sequence-verifiable-units** principle skill, verifying each unit before the next instead of batching checks at the end.
-4. Mid-run discoveries that support the goal are yours to surface. Propose each broken skill, related bug, flaky verifier, review noise, tooling failure, orphaned follow-up, and fixable drift as a new work, and each out-of-band fix too, as follow-ups are. Do not park reversible work for the human or use `AskQuestion`. Surface only irreversible actions, genuine product or preference calls no experiment can settle, or a real dead end. Keep the predicate as the main drive, and return to it after each side fix.
-5. Track each iteration per **show-me-your-work**. At a milestone, put what changed and whether the predicate moved in the shared checkpoint.
-6. Stop when the predicate is met. A plateau is not a stop, so keep going and pivot your approach to push past it. Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory.
-
-**Reply:** the exit condition, iterations run, what landed, what was discarded, final predicate state.
+**Exit:** report the final result against the original condition and outstanding work.

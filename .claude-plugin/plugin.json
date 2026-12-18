@@ -1,7 +1,7 @@
 {
   "name": "harness",
-  "version": "4.0.1",
-  "description": "An engineering router that runs a task through a playbook to its exit: human-led shaping, delegated code, verified behavior and independent review, with progress in Linear and GitHub.",
+  "version": "4.1.0",
+  "description": "An engineering router that runs a task through a playbook to its exit: human product decisions, agent-led engineering, verified behavior and independent review, with progress in Linear and GitHub.",
   "author": {
     "name": "Danny"
   },
