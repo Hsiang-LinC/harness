@@ -45,7 +45,7 @@ A run is one agent conversation, including its later turns and any summary of it
 
 The log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
 
-Never commit it, and never read it as progress. At pause, merge-ready, and the end of the run, write what must outlast the session to its home: reasons and decisions with `harness leave <issue> --handoff`, evidence in the PR's `## Verification` section or a PR comment.
+Never treat the log as progress. At each milestone, the lead records decisions and evidence links in the Linear checkpoint. Put PR evidence in `## Verification` or a PR comment. For local work or unavailable tools, return the note and identify local-only files.
 
 ## Rules
 

@@ -37,7 +37,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Follow existing paths and conventions in `docs/agents/domain.md`. Use the examples as defaults. Create files only when a term or decision is settled.
 
 ## During the session
 
@@ -73,4 +73,4 @@ Only offer to create an ADR when all three are true:
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
 
-An ADR for a tracked work goes in by a pull request whose body says `Closes <issue>`. Have a fresh subagent review it with the [document review prompt](../to-spec/spec-review.md) and save the report with `harness review save --target pr:<n> --file <report>`.
+For a tracked ADR, use `Closes <issue>` only if the PR delivers the entire work. Use `Part of <issue>` for a contribution. Have a fresh, non-author subagent review the current PR head with the [document review prompt](../to-spec/spec-review.md) and record the report on the PR through the GitHub tools. Repair and repeat with a fresh reviewer, escalating after three unsuccessful rounds.

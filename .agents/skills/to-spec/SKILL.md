@@ -1,24 +1,18 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Use when the user asks for a spec, or once the user agrees the discussed work needs one."
+description: Synthesize the agreed conversation into a reviewed Git Spec linked from Linear.
 disable-model-invocation: false
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
-
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup`.
+Confirm unresolved product choices. For local shaping, return a draft and identify any pending review or publication.
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
-
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
-
-Check with the user that these seams match their expectations.
-
-3. Write the spec using the template below in the Specs directory (`docs/specs/`), delivered by a pull request whose body says `Closes <issue>`.
-
-4. Have a fresh subagent review it with the [document review prompt](spec-review.md); never review your own Spec. Save its report with `harness review save --target pr:<n> --file <report>`. On `fail`, fix, re-review; at most three rounds, then ask the person.
+1. Read the relevant code, glossary and ADRs. Use the project’s domain language.
+2. Prefer the fewest useful public test seams. Have the document reviewer check them.
+3. Use the template below in the project’s Spec directory (default `docs/specs/`). For tracked delivery, open or reuse a PR with `Closes <issue>` only if the Spec delivers the whole issue. Otherwise use `Part of <issue>`.
+4. Request [independent document review](spec-review.md) from a fresh non-author on the current revision. Post the report on the PR when available. Repair blockers and review again, escalating after three unsuccessful rounds.
+5. For tracked work, link the agreed Spec revision from Linear. If implementation changes agreed behavior or scope, seek the user's decision and review the revised Spec before continuing affected work.
 
 <spec-template>
 
@@ -57,6 +51,10 @@ A list of implementation decisions that were made. This can include:
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+## Acceptance
+
+List the observable results that satisfy the agreed stories, including important failure cases.
 
 ## Testing Decisions
 

@@ -3,7 +3,7 @@ name: research
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 ---
 
-Spin up a **background agent** to do the research, so you keep working while it reads.
+Delegate to a **background agent** when available. If already the research worker, investigate directly.
 
 Its job:
 
@@ -11,4 +11,4 @@ Its job:
 2. Write the findings to a single Markdown file, citing each claim's source.
 3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.
 
-When the findings are saved and there is a tracked work, save the pointer with `harness leave <issue> --output research=repo:<path>`. Whether the findings need an independent review is your judgment.
+Return the findings and location to the lead. For tracked work the lead links them from the Linear checkpoint, noting any local-only files. Follow project review requirements for published changes.

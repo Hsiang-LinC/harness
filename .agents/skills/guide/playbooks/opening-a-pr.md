@@ -1,11 +1,11 @@
 ### Opening a PR
 
-Invoked at the end of every other playbook.
+Use when the requested outcome includes a PR.
 
-Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits.
+1. **Prepare the worktree.** Confirm the intended repository, branch and base. Use trunk unless the agreed plan names a different base. Keep unrelated work out and order the commits for review.
 
-Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a `Closes <issue>` line for each work it delivers, then a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
+2. **Write the PR title and body.** Title: `type(scope): subject`. Use the **pr** skill for closing (`Closes`) versus contributing (`Part of`) links, bug reproduction and verification evidence.
 
-Propose each follow-up as its own work. Once agreed, it branches from trunk and its PR carries `Closes <that work>`. Open PRs ready, through the run's PR tool with `draft: false`. Without one, use `gh pr create` without `--draft`, or `origin pr create --status open` when Origin's CLI resolves the repository. Opening a PR does not start a babysit.
+3. **Open the PR.** Check for an existing PR before creating one with the host’s GitHub tool or an authorized alternative. Honor draft requests. Otherwise open ready for review. Confirm the base and head. Opening a PR does not start a babysit.
 
-Once it is open, run the **code-review** skill: two fresh, independent contexts, reports saved with `harness review save`, at most three rounds. Each reviewer's kickoff says, in so many words, that code-review's verdict rule overrides `worker.md`'s rule on when to hold or block.
+4. **Run independent review.** Use **code-review** for the Standards and Spec verdicts. For a Spec itself, follow **to-spec**’s document review. Repair blockers and rerun affected checks and review within the method’s three rounds. Report any missing verdict or unresolved finding.

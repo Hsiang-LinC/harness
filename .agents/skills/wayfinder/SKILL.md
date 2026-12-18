@@ -22,7 +22,7 @@ The map is a single issue on this repo's issue tracker, labelled `wayfinder:map`
 
 The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
 
-**The map is the work you claimed** (`harness claim <issue>`), labelled `wayfinder:map` (`harness update <issue> --label wayfinder:map`); its decision tickets are its child works. The map's `Deliverable:` names the destination when it is a document or code; leave it out when only a decision is wanted. Decision tickets carry no `Deliverable:`. The issue tracker should have been provided to you. If not, tell the user to run `/setup`. If the `wayfinder:*` labels do not exist, report wayfinding as unavailable rather than improvising a map.
+**The map is the work you took as lead in Linear**, labeled `wayfinder:map`. Name its destination under **Destination** and keep each decision in its child ticket. The issue tracker should have been provided to you. If not, tell the user to run `/setup`. If the `wayfinder:*` labels do not exist, report wayfinding as unavailable rather than improvising a map.
 
 ### The map body
 
@@ -64,7 +64,7 @@ Each ticket is a **child issue** of the map; the tracker's issue id is its ident
 
 Each ticket carries a `wayfinder:<type>` label, one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)). `wayfinder:` labels are the only labels a map and its tickets carry, never a triage label like `ready-for-agent`: they are decisions, not implementation work.
 
-A session **claims** a ticket with `harness claim <ticket>`, **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned ticket is unclaimed.
+Before starting a ticket, confirm its lead on Linear and follow Guide’s one-lead rule. Use the issue’s assignee and Harness checkpoint to leave a visible ownership and progress record.
 
 Blocking uses the tracker's **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker's own UI, so the human sees what's takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
 
@@ -98,7 +98,7 @@ Fog only ever gathers _toward_ the destination. The destination fixes the scope,
 
 Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
 
-Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **cancel it** with `harness update <ticket> --cancel --reason` (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
+Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **cancel it** in Linear, record the reason, and leave one line in the **Out of scope** section: the gist plus why it's out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn't a step on it.
 
 ## Invocation
 
@@ -110,9 +110,9 @@ User invokes with a loose idea.
 
 1. **Name the destination.** Call the Skill tool twice, for "grilling" and "domain-modeling", to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it's settled first.
 2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don't need a map. Stop and ask the user how they'd like to proceed.
-3. **Make the map** from the claimed work (label `wayfinder:map`; `harness create` and claim it first if there is none): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
-4. **Create the tickets you can specify now** as child issues of the map with `harness create --input <file>`: one `# Title` section each, `Parent:` the map, `Blocked by:` another section (`#2`) or an existing issue, so the edges are wired in the same call. Write cross-references in the bodies with real ids: a placeholder `#<n>` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
-5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent that calls the Skill tool with "research" to resolve it in parallel, capturing its findings on a throwaway `research/<name>` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
+3. **Make the map** from the work you lead in Linear. Propose the map and tickets before writing. Reuse existing issues and relations on retry. Create the agreed map if needed and apply the `wayfinder:map` label. On a new map, initialize **Destination** and **Notes**, leave **Decisions so far** empty, and sketch the remaining fog in **Not yet specified**.
+4. **Create the tickets you can specify now** as child issues of the map in Linear. Give each its type label and use native blocking relations to link them by their real issue IDs. Wiring sorts them into the frontier and the blocked; everything you can't yet specify stays in the fog: the **Not yet specified** section.
+5. **Fire the research subagents.** Dispatch unblocked research tickets to separate workers with the "research" skill and separate output paths. The lead records each verified result using Work through the map, step 4. Flag any local-only evidence.
 6. Stop: charting is one session's work; it hand-resolves nothing.
 
 ### Work through the map
@@ -120,9 +120,9 @@ User invokes with a loose idea.
 User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
 
 1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it** with `harness claim <ticket>` before any work.
+2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Confirm the lead** on the Linear ticket before any work.
 3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for "grilling" and "domain-modeling".
-4. Record the resolution: post the answer as a **resolution comment**, save it with `harness leave <ticket> --output decision=linear-comment:<id>`, close the ticket with `harness complete <ticket>`, and **append a context pointer** to the map's Decisions-so-far (`harness update <map> --replace-body <file>`).
-5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
+4. Record the resolution: post the answer as a **resolution comment**, link it in the ticket’s Harness checkpoint, close the ticket in Linear, and **append a context pointer** to the map’s **Decisions so far**.
+5. Propose new tickets and add agreed ones (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, propose corrections or cancellations.
 
-The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently. A plan of build tickets made from the map is reviewed as a breakdown, saved with `harness review save --target <parent> --file <report>`.
+Parallel workers return their decisions to one map lead. The lead reconciles the latest map before writing and verifies the saved links, including after interrupted writes. A plan of build tickets made from the map is reviewed as a breakdown, posted on the parent in Linear.

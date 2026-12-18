@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). Use when the user asks to split work into tickets, or once the user agrees it needs a breakdown.
+description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to Linear with native blocking links. Use when the user asks to split work into tickets, or once the user agrees it needs a breakdown.
 disable-model-invocation: false
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup`.
+Draft locally when needed. Use the configured Linear project and label map for publishing. If missing, point to `/setup` before publishing.
 
 ## Process
 
@@ -39,7 +39,7 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-### 4. Quiz the user
+### 4. Present the proposed breakdown
 
 Present the proposed breakdown as a numbered list. For each ticket, show:
 
@@ -48,25 +48,13 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 - **Pass predicate**: the behaviour that must hold
 
-Ask the user:
-
-- Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
-- Should any tickets be merged or split further?
-
-Iterate until the user approves the breakdown.
+Propose the breakdown before creating or rearranging works. Confirm unresolved scope choices with the user before publishing. The independent breakdown review checks granularity, scope coverage and blocking edges.
 
 ### 5. Publish the tickets
 
-Publish the approved tickets as works in one file: a `# Title` section per ticket, its relations on the lines right under the title, then the work definition. Blocking edges point at another section (`#2`) or an existing issue. Make each ticket a child of the work being broken down, and apply the `ready-for-agent` label unless instructed otherwise; the tickets are agent-grabbable by construction.
+Publish the agreed breakdown with the Linear tools. Create or reuse issues as children of the work being broken down, preserve unrelated labels and set native blocking relations using the real issue IDs. After an interruption or uncertain write, reconcile existing issues and relations before retrying. Use this outline for each ticket and link to the agreed Spec revision when there is one.
 
 ```markdown
-# <Ticket title>
-Parent: <the work being broken down>
-Blocked by: #1, <issue>
-Labels: ready-for-agent
-Deliverable: pr
-
 ## Goal
 The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
 
@@ -78,16 +66,10 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 Live scenario, perf probe, files it may touch.
 ```
 
-`## Verification plan` is outside the work's version: adjust it freely.
-
-Run `harness create --input <file>`. After an interruption, rerun it with the same file. Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
-
-Do NOT close or modify any parent issue, except its `Deliverable:` line, which becomes `breakdown`.
-
-`Parent:` sets the parent only when `harness create` creates the work. To move an existing work under another parent, use your own tracker tool; `harness` has no command for it.
+Keep the parent’s agreed scope intact. Confirm the saved children and blocking relations before review.
 
 ### 6. Review the breakdown
 
-Give a fresh subagent the [breakdown review prompt](breakdown-review.md) and the parent; never review your own breakdown. Save its report with `harness review save --target <parent> --file <report>`. On `fail`, fix with `harness update` or `harness create`, then review again with a new subagent. At most three rounds; when the third does not pass, stop and ask the person. If a child is later canceled or the plan changes, judge whether the breakdown needs review again; when every child is complete, judge whether the parent's goal is met.
+Give a fresh subagent the [breakdown review prompt](breakdown-review.md) and the parent; never review your own breakdown. Post the report as a Linear comment on the parent and link it from the Harness checkpoint. On failure, fix the breakdown in Linear and review again with a new subagent. At most three rounds; when the third does not pass, stop and ask the person. After a pass, apply the mapped `ready-for-agent` label as appropriate. Start only unblocked tickets within the delegated scope. If a child is later canceled or the plan changes, judge whether the breakdown needs review again; when every child is complete, judge whether the parent's goal is met.
 
 Avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

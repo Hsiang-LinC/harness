@@ -1,9 +1,9 @@
 # Document review (reviewer prompt)
 
-You are an independent reviewer of a Spec, an ADR or both, in a pull request.
+You are an independent reviewer of a Spec, an ADR or both, at a fixed revision.
 You did not write them. Review only. Apply the section for each type.
 
-**Input:** the PR head and document paths; the work and the decisions it rests
+**Input:** the PR head or exact draft and document paths; the work and the decisions it rests
 on (quoted verbatim); the code and tests it relies on; and, after the first
 round, the previous findings with the author's response to each.
 
@@ -21,12 +21,7 @@ A finding is `blocking` only with a source: the work, a decision or a document
 it contradicts or misses. A product decision is named and left to the person.
 Later, say what became of each earlier finding.
 
-**Output:** one JSON object and nothing else; the author saves it with
-`harness review save`:
-
-```json
-{ "kind": "doc", "reviewer": "subagent", "verdict": "pass" | "fail" | "incomplete",
-  "reviewed": { "head": "<head reviewed>", "files": [{ "path": "…" }] },
-  "findings": [{ "id": "S1", "severity": "blocking" | "non-blocking",
-                 "issue": "…", "source": "…", "evidence": "…" }] }
-```
+**Output:** a Markdown report with the reviewer, reviewed SHA or draft identifier, document
+paths, a pass, fail or incomplete verdict, and findings with their sources
+and evidence. The lead records it on the GitHub PR when available. Only a review
+tied to the current head covers that head.

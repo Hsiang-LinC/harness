@@ -40,14 +40,14 @@ Multi-context repo (presence of `GLOSSARY-MAP.md` at the root):
 
 ## Document directories
 
-The `harness` CLI reads this list from the default branch to tell documents from code. List each directory of Specs, ADRs and other documents:
+List the directories for Specs, ADRs and other documents.
 
 - `docs/adr`
 - `docs/specs`
 
 ## Record directories
 
-The `harness` CLI reads this list from the default branch. A changed file in a record directory needs no review; a merge still needs its authorization, checks and resolved threads. List each directory of records, such as dated evidence notes, or leave the list empty:
+List evidence directories here for discovery. Their contents remain subject to review.
 
 None.
 

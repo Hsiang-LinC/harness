@@ -1,8 +1,9 @@
 ### Autopilot-stack
 
-Run the Autopilot-full playbook, but do not merge. It runs interactively and stops at merge-ready; the operator lands the stack.
+Follow Autopilot-full’s ownership, implementation, review and audit methods with the adjustments here. **This route never merges or schedules a merge. The operator lands the stack.** Include this restriction in every delegate and wake prompt.
 
-1. **In place of step 5, stop at verified.** Stop when each PR is verified and green at its current head, then hand the PRs to the operator. After the handoff, nobody pushes without the operator's go. Every loop tick prompt names this file, so each tick sees the no-merge rule.
-2. **Stack a PR only when it builds on another PR.** This is the one exception to step 3. Base the PR on the other PR's branch in place of trunk, per `playbooks/opening-a-pr.md`. A child whose blockers are all PRs of this stack starts once each blocker's PR is code-ready, from its branch, in place of the rule that its blockers are done. In place of step 2's rebase onto trunk, each PR rebases onto its parent PR's branch, and the stack root rebases onto trunk. A new head on the lower PR restacks the PRs above it, and a PR whose `git patch-id` the restack leaves unchanged keeps its verdict.
+- Stack only actual code dependencies. Start a child once each in-stack blocker has a code-ready PR and external blockers are done. Base dependent PRs on their parent PR, and the root on trunk. Let each child lead rebase its own branch when its base changes. Recheck affected evidence, and require current checks after every head change.
+- Track the frontier dynamically in the parent checkpoint. Record each work, lead, PR, base, head, evidence and next blocker.
+- Stop once each PR has independent verification and review, green current checks and resolved threads. Hand the stack to the operator in landing order. After handoff, wait for the operator before pushing again.
 
-**Reply:** list each PR with its verdict, in place of what merged.
+**Reply:** each PR with its verdict and the stack's landing order.

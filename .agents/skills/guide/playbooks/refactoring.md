@@ -4,7 +4,7 @@
 
 If the cleanup reveals a missing feature or a real bug, propose it as its own work and ship the structural change first against the pinned contract. A redesign is allowed, but name it and route to Feature. Structural work that spans more than one landable unit or more than one subsystem belongs to the **figure-it-out** skill. This playbook is the change that lands as one unit in one subsystem.
 
-For tracked work, start with `harness claim <issue>`. A change requested with no work proposes one first.
+Start with Guide’s tracked-work rules. Keep the agreed Spec and Acceptance intact.
 
 1. Pin the behavior contract first. Trace the affected subsystem to learn the contract, then write a characterization test, snapshot, or equivalence harness that captures current behavior before any structure moves. If the area has no coverage, write the pin before touching structure. Type check and lint are not a pin.
 2. Name the structure the code is missing per **principle-model-the-domain**. Boring code stays when the shape is already clear and local. The reshape must delete branches or invalid states, not add indirection.

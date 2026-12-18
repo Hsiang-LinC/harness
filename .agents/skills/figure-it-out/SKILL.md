@@ -30,7 +30,7 @@ Decompose into atomic, independently-landable units. Sequence riskiest-unknown-f
 - For one-way-door design decisions, run the **architect** skill (it runs **arena**). Skip it for mechanical work whose shape is already concrete. A second arena over a settled design is over-engineering (the **laziness-protocol** principle skill).
 - Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **separate-before-serializing-shared-state** principle skill). Don't over-fan. Pick each subagent's reasoning level for the job, per the Subagents section of the **guide** skill.
 - Write the designed phase list down and give it to a fresh subagent for an independent review. The person may read it.
-- When the design is more than one landable unit, propose the breakdown to the person, since creating works is a proposed write. Once agreed, write it to Linear through the **to-tickets** skill (`../to-tickets/SKILL.md`), whose breakdown review runs, and continue from those children. A breakdown that fits one work stays inside the run.
+- For multiple landable units, reuse a reviewed breakdown that still fits. Propose new or changed slices first. Once agreed, write it to Linear through the **to-tickets** skill (`../to-tickets/SKILL.md`), whose breakdown review runs, and continue from those children. A breakdown that fits one work stays inside the run.
 
 Then execute the design. Add its steps to the todolist as concrete items between the Phase C and Phase D entries. Run each under the Phase C loop discipline, and weave the Phase D log through them, a row as each step lands, rather than saving the whole trail for the end.
 
@@ -44,7 +44,7 @@ Each unit is an experiment. State the hypothesis, make the smallest change, meas
 
 ## Phase D: Keep the audit trail
 
-Log the run via the **show-me-your-work** skill. At its checkpoints, the trail's reasons go to the handoff and its evidence to the PR. The trail plus the diff is what lets the human come back and trust the work.
+Log the run via the **show-me-your-work** skill. Record decisions in the shared checkpoint and evidence on the PR when available. The trail plus the diff is what lets the human come back and trust the work.
 
 ## Phase E: Verify and hand back
 

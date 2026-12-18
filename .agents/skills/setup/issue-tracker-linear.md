@@ -1,17 +1,17 @@
 # Issue tracker: Linear
 
-Work for this repo lives in Linear; Git/GitHub owns code delivery.
+Work for this repo lives in Linear. Git and GitHub own code delivery.
 
 Linear team: <team key>
 Linear project: <project name>
 
 ## Pull requests
 
-A PR is not a work item. Linear's GitHub integration links a PR to the issues it delivers, code and document PRs alike, when the PR body says:
+Link a code or document PR to the Linear issue it delivers by putting this line in its body:
 
 `Closes <issue>`
 
-A branch name that contains the issue key links the PR the same way. `Part of <issue>` links a PR that contributes to an issue without delivering it.
+`Part of <issue>` marks a contributing PR. Confirm the closing relationship before treating a branch-name match as a delivering PR.
 
 ## Pull requests as a triage surface
 

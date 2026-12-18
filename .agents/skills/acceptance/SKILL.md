@@ -6,13 +6,13 @@ disable-model-invocation: false
 
 # Acceptance
 
-Check one candidate against the journeys a person wrote. Change no product code: report findings, never fix them. Never write the journeys or expectations yourself; they are the person's intent.
+Verify only the journeys and expectations the person provided. Report defects without changing the product.
 
-The work (`harness read <issue>`) must name the candidate (a version, commit or package), how to install it fresh, and the journeys with each expectation observable from outside. Ask the person for what is missing.
+Read the request and any linked Linear work for the candidate identity, fresh install instructions and observable expectations. Ask for missing details.
 
-1. **Install.** A fresh subagent, given only the work, installs the candidate in a new disposable clone outside every working tree and returns the clone's path, the identity the product reports, the CLI's path, its resources and every command with its output. A different identity is `FAIL`: go to step 4.
+1. **Install.** A fresh subagent, given only the request and linked work, installs the candidate in a new disposable clone outside every working tree and returns the clone's path, the installed identity, product entry point, disposable resources, and installation evidence. A different identity is `FAIL`: go to step 4.
 2. **Drive.** A second fresh subagent that did not install it drives each journey with the [verifier prompt](verifier.md) and returns a verdict per criterion with evidence.
 3. **Judge.** Rerun step 2, at most twice, for a criterion without a verdict. `PASS`: every criterion holds. `PASS+NOTES`: all hold, but the verifier found a defect or doubt no criterion names. `FAIL`: a criterion fails or could not be checked.
-4. **Report.** Save it with `harness review save --target <issue> --file <report>`: `kind: acceptance`, `verdict` (`pass` for both PASS forms, else `fail`), `reviewer`, `findings` (text in `issue`), and in `text` the candidate, each criterion's verdict and evidence. Remove the clone and its resources.
+4. **Report.** Return the candidate, verdict, reviewer, each criterion’s verdict and evidence and findings. For tracked work, post the report on Linear and link it from the checkpoint. Preserve evidence before removing disposable resources.
 
-The person who wrote the journeys decides on a `FAIL` or `PASS+NOTES`, never the verifier or you; their acceptance, in their words, goes in a report's `text`.
+Only the person accepts the result or authorizes release. Record their words separately.

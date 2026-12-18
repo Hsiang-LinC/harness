@@ -6,9 +6,7 @@ disable-model-invocation: false
 
 # Triage
 
-Move issues on the project issue tracker through a small state machine of triage roles.
-
-If this repo treats external pull requests as a request surface (see the issue-tracker config), triage covers them too: **a PR is an issue with attached code**, using the same roles, same states, and same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.
+Follow the configured tracker’s triage roles. Where external PRs are a request surface, treat them as issues with attached code and apply the “for a PR” differences. Resolve bare `#42` references through the tracker configuration.
 
 Every comment or issue posted to the issue tracker during triage **must** start with this disclaimer:
 
@@ -75,8 +73,8 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for "grilling" and "domain-modeling", and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land.
 
-5. **Apply the outcome.** Set a role with `harness update <issue> --label <role>`, and cancel a `wontfix` with `--cancel --reason` where this says to close:
-   - `ready-for-agent`: write the agent brief ([AGENT-BRIEF.md](AGENT-BRIEF.md)) into the issue with `harness update <issue>` (`--set Goal=…`, `--set Acceptance=…`, and the rest of the brief in the body); the reporter's own text stays. Whether a fresh subagent should review the brief with [triage-review.md](triage-review.md) is your judgment; save a review with `harness review save --target <issue> --file <report>`.
+5. **Apply the outcome.** Replace the role label using Linear, or GitHub for PR requests. Preserve unrelated labels. For `wontfix`, record the reason and cancel the issue or close the PR.
+   - `ready-for-agent`: write the agent brief ([AGENT-BRIEF.md](AGENT-BRIEF.md)) into the Linear issue body alongside the reporter’s original text, or post the brief on the PR. Use [triage-review.md](triage-review.md) for optional independent review. Post it on the issue or PR.
    - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
    - `needs-info`: post triage notes (template below).
    - For `wontfix`, close the issue, with the comment depending on *why*:

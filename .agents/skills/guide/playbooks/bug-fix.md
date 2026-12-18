@@ -4,7 +4,7 @@
 
 Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix. It does not ship. When evidence refutes a hypothesis, revert what it motivated. The smallest change the evidence justifies ships, nothing more.
 
-For tracked work, start with `harness claim <issue>`. A change requested with no work proposes one first. Steps 1–2 use the **diagnosing-bugs** skill as their method. Its Phase 5 is not used: steps 3–5 govern the fix.
+Start with Guide’s tracked-work rules. Keep the agreed Spec and Acceptance intact. Steps 1–2 use the **diagnosing-bugs** skill as their method. Its Phase 5 is not used: steps 3–5 govern the fix.
 
 1. Reproduce it yourself on the matching surface with the project's verifier (Non-negotiables), even when a debug or instrumentation protocol says to ask the user to reproduce. Ask the user only with a stated, specific reason the control surface cannot reach the target, and only after driving it as far as it goes. If it won't reproduce directly, synthesize the trigger, tighten conditions, or instrument until it fires.
 2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with a trace of the affected subsystem and the **why** skill for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with Cursor's `/loop` command. Confirm the surviving *mechanism* with runtime evidence before step 3's `architect` or an `interrogate` fan-out.

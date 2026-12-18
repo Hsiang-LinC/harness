@@ -3,30 +3,28 @@ name: code-review
 description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Two-axis review of the diff between the change under review and a fixed point:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
-The issue tracker should have been provided to you. If not, tell the user to run `/setup`.
+Use the configured tracker for tracked work. Local reviews need no setup.
 
 ## Process
 
 ### 1. Pin the fixed point
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+For a PR, use GitHub to read the current target branch and head SHA. Resolve the target branch to a commit and compare it with the head SHA. For other reviews, use the fixed point the user supplied (commit, branch or tag) and local `HEAD`. Ask for a fixed point when none is available.
 
-For a tracked PR, do not ask: the fixed point is the PR's target branch. When `harness read pr:<n>` shows a `last review base` that is still in the branch, review only the diff since that commit and give the reviewers the earlier findings to confirm each is resolved; the report still names the current head.
-
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+Capture the diff command (`git diff <fixed-point>...<reviewed-head>`, comparing against the merge-base) and the commit list (`git log <fixed-point>..<reviewed-head> --oneline`).
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
 ### 2. Identify the spec source
 
-For a tracked work, the spec is its Acceptance section and the files its `Basis:` names (`harness read`); nothing else is the spec. The Spec axis also checks correctness and security of the changed paths, and that the tests sit at seams the Spec names or at public boundaries that fit the acceptance. For new or changed behaviour, a test that would also pass at the fixed point is a finding; a behaviour-preserving change needs no failing test. The verdict is `fail` while a hard Standards violation or a missing, partial or wrong requirement remains; judgement-call smells do not fail it.
+For a tracked work, read its agreed acceptance criteria in Linear and any linked Spec revision or basis files in Git. If the agreed basis has changed, bring the difference to the lead for a scope decision. The Spec axis also checks correctness and security of the changed paths, and that the tests sit at seams the Spec names or at public boundaries that fit the acceptance. For new or changed behaviour, a test that would also pass at the fixed point is a finding; a behaviour-preserving change needs no failing test. The verdict is `fail` while a hard Standards violation or a missing, partial or wrong requirement remains; judgement-call smells do not fail it.
 
 For anything else, look for the originating spec, in this order:
 
@@ -61,7 +59,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return. They must be fresh contexts that did not write the code; if sub-agents are unavailable, report that the review is not independent and stop rather than reviewing your own work.
+Issue both sub-agent calls together, in the foreground, and aggregate the reports they return. They must be fresh non-author contexts with the fixed inputs below and, on later rounds, the previous findings and responses. If independent reviewers are unavailable, report the gap and stop.
 
 **Standards sub-agent prompt** should include:
 
@@ -76,13 +74,13 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 - For a tracked work, the extra checks from step 2.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+For a tracked PR, mark the Spec review incomplete if acceptance or a required source is missing. For an untracked change, report when the user confirms there is no spec.
 
 ### 5. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
-For a tracked PR, the agent that arranged the review saves each axis as its own report with `harness review save --target pr:<n> --file <report>`: `kind: code`, `axis` (`standards` or `spec`), `reviewed.head`, `verdict` (`pass`, `fail`, or `incomplete` when a tool or source failed), `reviewer`, and `findings`, each with `id`, `severity`, `issue` and the `source` (standard or spec line) that makes it blocking. Without a source it is not blocking.
+For a PR, record both reports on GitHub when authorized. Include the PR, base ref and SHA, head SHA, each reviewer and verdict (pass, fail, or incomplete), and findings with the standard or Spec source for each blocking finding. Recheck the base, head and agreed scope before recording a pass. Review again if any changed.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 

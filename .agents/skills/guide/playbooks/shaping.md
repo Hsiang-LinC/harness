@@ -8,9 +8,9 @@ Pick the next skill by what is missing:
 - A goal too large to grill in one sitting → **wayfinder**.
 - Terms the work depends on → **domain-modeling**.
 - A question that facts outside the repository settle → **research**. A fork that running something settles → the **Prototype** playbook.
-- Decisions enough to build from → **to-spec**. Before writing the Spec, list the decisions and stop for the person to confirm them. This is the one required stop.
+- Decisions enough to build from → **to-spec**. Summarize decisions before writing. Confirm unresolved choices outside the delegated scope.
 - More than one landable unit → **to-tickets**, which proposes the breakdown, writes it to Linear and runs its breakdown review.
 
-**Exit:** a decision, a Spec or a breakdown, recorded as a fact: the decision in the work's handoff (`harness leave <issue> --handoff <file>`, the decision in its `text`), the Spec in a PR, or the children in Linear. A work no PR delivers closes with `harness complete <issue>` without `--merge`. Then hand to **Prototype**, **Investigation**, **Feature** or **Multi-phase plan**.
+**Exit:** a decision, a Spec or a breakdown, recorded as a fact: the decision in the reply or shared checkpoint, the Spec in a PR, or the children in Linear. Verify the promised outcome before closing non-PR work in Linear. Then hand to **Prototype**, **Investigation**, **Feature** or **Multi-phase plan**.
 
 **Reply:** what was decided, where it is recorded, what is still open, and the next route.

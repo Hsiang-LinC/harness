@@ -16,11 +16,6 @@ A finding is `blocking` only with a source: the issue, a decision or a
 document it contradicts or misses. A product decision is named and left to the
 maintainer. On a later round, say what became of each earlier finding.
 
-**Output:** one JSON object and nothing else; the author saves it with
-`harness review save`:
-
-```json
-{ "kind": "triage", "reviewer": "subagent", "verdict": "pass" | "fail" | "incomplete",
-  "findings": [{ "id": "T1", "severity": "blocking" | "non-blocking",
-                 "issue": "…", "source": "…", "evidence": "…" }] }
-```
+**Output:** a Markdown report with the reviewer, a pass, fail or incomplete
+verdict, and findings with their sources and evidence. Use incomplete when a
+tool or source fails. The lead posts the report on the Linear issue or the PR under triage.
