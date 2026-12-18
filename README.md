@@ -1,6 +1,44 @@
 # Harness
 
-Use Guide to take a product idea or Linear issue through verified delivery in Claude Code or Codex. You set the goal, decide product trade-offs and control acceptance, merge and release authority. Guide handles engineering decisions, implementation and independent review.
+Harness gives Claude Code and Codex repeatable workflows from early
+prototypes and design decisions through implementation, review, deployment
+and maintenance. Tell Guide what you want and where to stop. You decide
+product trade-offs and control acceptance, merges and releases. Guide
+chooses engineering methods and coordinates independent checks.
+
+For tracked work, the lead records decisions, completed steps, evidence
+and the next action. A new session checks the current branch and PR before
+resuming. Push or otherwise preserve local work before switching machines.
+
+## Improving the workflow
+
+Use `$feedback` in Codex, `/harness:feedback` in Claude Code or ask Guide.
+
+- “Draft Harness feedback. I had to repeat the acceptance criteria after switching machines. Continue the feature.”
+- “File finding 2 from the retro as Harness feedback. Leave the other findings here.”
+
+For a broader review, run `$retro` or `/harness:retro`. It recommends
+improvements. Only selected observations enter feedback capture.
+
+### Optional Linear destination
+
+Name the Harness team and project in your request or put their identifiers
+in `~/.config/harness/feedback.json` on each host. For example, replace
+both placeholders with your own values.
+
+```json
+{"team":"TEAM_KEY","project":"PROJECT_ID"}
+```
+
+This file selects a destination only. Use the host's Linear connection.
+Keep credentials out of this file. Guide never defaults to the current
+application's tracker. Use “draft” to keep a report unsent.
+
+A confirmed write returns a link. If access or capacity is missing, keep
+the returned draft. Where permitted, a private copy goes in
+`~/.local/state/harness/feedback/`. To retry, ask Guide to file that draft
+by path or paste its sanitized contents with the original occurrence ID.
+An unknown delivery must be reconciled before resubmission.
 
 ## Install and set up
 

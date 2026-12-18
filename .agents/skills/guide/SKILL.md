@@ -45,6 +45,8 @@ On resume, recover progress first. Resolve unclear scope before building. Follow
 
 For a direct method request, load the method itself. Use **setup** for project refresh, **code-review** for diff review and **acceptance** for release readiness.
 
+For a session retrospective use **retro**. For an explicit Harness report or selected findings read [feedback](../feedback/SKILL.md), then resume the interrupted route. Keep application defects in their own project. For Harness maintenance use the repository's curation instructions when present.
+
 Use **figure-it-out** for an unmatched workflow. Keep the same gates.
 
 ## Authority

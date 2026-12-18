@@ -4,12 +4,12 @@
     "name": "Danny"
   },
   "metadata": {
-    "description": "An engineering router that runs a task through a playbook to its exit: human-led shaping, delegated code, verified behavior and independent review, with progress in Linear and GitHub."
+    "description": "Repeatable development workflows for Claude Code and Codex with independent review, portable handoffs and optional field feedback."
   },
   "plugins": [
     {
       "name": "harness",
-      "description": "An engineering router that runs a task through a playbook to its exit: human-led shaping, delegated code, verified behavior and independent review, with progress in Linear and GitHub.",
+      "description": "Repeatable development workflows for Claude Code and Codex with independent review, portable handoffs and optional field feedback.",
       "source": "./",
       "category": "developer-tools"
     }

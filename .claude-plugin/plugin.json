@@ -1,7 +1,7 @@
 {
   "name": "harness",
-  "version": "4.1.0",
-  "description": "An engineering router that runs a task through a playbook to its exit: human product decisions, agent-led engineering, verified behavior and independent review, with progress in Linear and GitHub.",
+  "version": "4.2.0",
+  "description": "Repeatable development workflows for Claude Code and Codex with independent review, portable handoffs and optional field feedback.",
   "author": {
     "name": "Danny"
   },
@@ -24,6 +24,7 @@
     "./.agents/skills/create-verification-skill",
     "./.agents/skills/diagnosing-bugs",
     "./.agents/skills/domain-modeling",
+    "./.agents/skills/feedback",
     "./.agents/skills/figure-it-out",
     "./.agents/skills/grill-me",
     "./.agents/skills/grill-with-docs",
